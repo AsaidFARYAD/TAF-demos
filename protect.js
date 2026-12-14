@@ -67,13 +67,13 @@
   root.classList.add("taf-lock");
   var g = document.createElement("div"); g.id = "taf-gate";
   g.innerHTML = '<form class="b" autocomplete="off"><div class="l">T<i>A</i>F</div><p><b style="color:#fff">Private prototype</b><br>Enter the access password shared by TAF to view this design.</p>' +
-    '<input type="password" placeholder="Password" aria-label="Password" required><button type="submit">Unlock</button><div class="e"></div><small>© 2026 TAF · Software house · All rights reserved</small></form>';
+    '<input type="password" placeholder="Password" aria-label="Password" autocapitalize="off" autocorrect="off" spellcheck="false" required><button type="submit">Unlock</button><div class="e"></div><small>© 2026 TAF · Software house · All rights reserved</small></form>';
   root.appendChild(g);
   var f = g.querySelector("form"), inp = g.querySelector("input"), err = g.querySelector(".e");
   setTimeout(function () { inp.focus(); }, 50);
   f.addEventListener("submit", function (e) {
     e.preventDefault();
-    if (hash(inp.value) === PASS_HASH) {
+    if (hash(inp.value) === PASS_HASH || hash(inp.value.trim().toLowerCase()) === PASS_HASH) { // ignore phone auto-capitals and spaces
       try { localStorage.setItem(KEY, String(PASS_HASH)); } catch (x) {}
       g.remove(); root.classList.remove("taf-lock"); window.dispatchEvent(new Event("resize"));
     } else { err.textContent = "Wrong password"; inp.value = ""; inp.focus(); }
