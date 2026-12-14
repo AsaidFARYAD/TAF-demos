@@ -1,0 +1,27 @@
+{
+  "_help": "Single list of TAF demos. Add one entry per new demo folder. showOnProfile: true puts it on the GitHub profile automatically (the profile updates daily, or run its 'Update profile' action).",
+  "projects": [
+    {
+      "id": "imgc",
+      "title": "IMGC Multiplex Cinema",
+      "tagline": "5 website designs for a 3D cinema: cinematic, 3D, booking app, premium + admin",
+      "type": "Cinema website",
+      "tech": ["HTML", "CSS 3D", "JavaScript", "Booking engine"],
+      "path": "IMGC/",
+      "color": "#ff3b47",
+      "emoji": "🎬",
+      "showOnProfile": true
+    },
+    {
+      "id": "cup2eat",
+      "title": "CUP2EAT",
+      "tagline": "E-commerce store: catalogue, cart, checkout, order tracking, GST invoices, admin",
+      "type": "E-commerce",
+      "tech": ["HTML", "CSS", "JavaScript", "Admin panel"],
+      "path": "CUP2EAT/",
+      "color": "#F0A04B",
+      "emoji": "☕",
+      "showOnProfile": true
+    }
+  ]
+}
